@@ -1,0 +1,67 @@
+import { Instagram, Youtube, Mail, Phone } from "lucide-react";
+import { site } from "@/lib/site-config";
+
+export function Footer() {
+  return (
+    <footer className="relative border-t border-border py-12 mt-10">
+      <div className="mx-auto max-w-7xl px-5 md:px-8 grid md:grid-cols-3 gap-8">
+        <div>
+          <div className="font-display font-extrabold text-xl">
+            <span className="text-primary">◉</span> {site.brandName}
+          </div>
+          <p className="mt-3 text-sm text-muted-foreground max-w-xs">
+            {site.city}'s {site.tagline.toLowerCase()}. Reels that sell properties.
+          </p>
+        </div>
+        <div>
+          <div className="text-xs uppercase tracking-widest text-muted-foreground">Navigate</div>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li><a href="#builder" className="hover:text-primary transition">Pricing</a></li>
+            <li><a href="#plans" className="hover:text-primary transition">Plans</a></li>
+            <li><a href="#work" className="hover:text-primary transition">Work</a></li>
+            <li><a href="#why" className="hover:text-primary transition">Why Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div className="text-xs uppercase tracking-widest text-muted-foreground">Contact</div>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li>
+              <a href={`tel:${site.phoneNumber.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 hover:text-primary transition">
+                <Phone size={14} /> {site.phoneNumber}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 hover:text-primary transition">
+                <Mail size={14} /> {site.email}
+              </a>
+            </li>
+          </ul>
+          <div className="mt-4 flex items-center gap-2">
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+              className="h-10 w-10 grid place-items-center rounded-full border border-border hover:border-primary hover:text-primary transition"
+            >
+              <Instagram size={16} />
+            </a>
+            <a
+              href={site.youtube}
+              target="_blank"
+              rel="noopener"
+              aria-label="YouTube"
+              className="h-10 w-10 grid place-items-center rounded-full border border-border hover:border-primary hover:text-primary transition"
+            >
+              <Youtube size={16} />
+            </a>
+          </div>
+        </div>
+      </div>
+      <div className="mx-auto max-w-7xl px-5 md:px-8 mt-10 pt-6 border-t border-border text-xs text-muted-foreground flex flex-wrap items-center justify-between gap-2">
+        <span>© {new Date().getFullYear()} {site.brandName}. All rights reserved.</span>
+        <span>Made with intent.</span>
+      </div>
+    </footer>
+  );
+}
