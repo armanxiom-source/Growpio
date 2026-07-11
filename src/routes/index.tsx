@@ -1,24 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navbar } from "@/components/site/Navbar";
+import { Hero } from "@/components/site/Hero";
+import { PlanBuilder } from "@/components/site/PlanBuilder";
+import { FixedPlans } from "@/components/site/FixedPlans";
+import { Portfolio } from "@/components/site/Portfolio";
+import { WhyUs } from "@/components/site/WhyUs";
+import { FinalCTA } from "@/components/site/FinalCTA";
+import { Footer } from "@/components/site/Footer";
+import { MobileStickyBar } from "@/components/site/MobileStickyBar";
+import { WhatsAppFAB } from "@/components/site/WhatsAppFAB";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      <Navbar />
+      <Hero />
+      <PlanBuilder />
+      <FixedPlans />
+      <Portfolio />
+      <WhyUs />
+      <FinalCTA />
+      <Footer />
+      <MobileStickyBar />
+      <WhatsAppFAB />
+    </main>
   );
 }
