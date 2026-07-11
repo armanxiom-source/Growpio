@@ -42,44 +42,45 @@
 :root {
   --radius: 0.75rem;
 
-  /* Light base with red accent */
-  --background: oklch(0.99 0.003 100);
-  --foreground: oklch(0.16 0.01 240);
-  --surface: oklch(0.97 0.005 100);
-  --surface-2: oklch(0.94 0.008 100);
+  /* Red base with white accent */
+  --background: oklch(0.5 0.22 25);
+  --foreground: oklch(0.99 0.005 100);
+  --surface: oklch(0.45 0.2 25);
+  --surface-2: oklch(0.4 0.18 25);
 
-  --card: oklch(0.98 0.004 100);
-  --card-foreground: oklch(0.16 0.01 240);
-  --popover: oklch(0.98 0.004 100);
-  --popover-foreground: oklch(0.16 0.01 240);
+  --card: oklch(0.45 0.2 25);
+  --card-foreground: oklch(0.99 0.005 100);
+  --popover: oklch(0.45 0.2 25);
+  --popover-foreground: oklch(0.99 0.005 100);
 
-  --primary: oklch(0.6 0.22 25); /* red */
-  --primary-foreground: oklch(0.98 0.005 100);
+  --primary: oklch(0.99 0.005 100); /* white */
+  --primary-foreground: oklch(0.5 0.22 25);
 
-  --secondary: oklch(0.94 0.008 100);
-  --secondary-foreground: oklch(0.16 0.01 240);
-  --muted: oklch(0.94 0.008 100);
-  --muted-foreground: oklch(0.45 0.02 240);
-  --accent: oklch(0.6 0.22 25);
-  --accent-foreground: oklch(0.98 0.005 100);
+  --secondary: oklch(0.42 0.19 25);
+  --secondary-foreground: oklch(0.99 0.005 100);
+  --muted: oklch(0.42 0.19 25);
+  --muted-foreground: oklch(0.9 0.02 25);
+  --accent: oklch(0.99 0.005 100);
+  --accent-foreground: oklch(0.5 0.22 25);
 
-  --success: oklch(0.65 0.2 25);
-  --destructive: oklch(0.55 0.24 25);
-  --destructive-foreground: oklch(0.98 0.005 100);
+  --success: oklch(0.99 0.005 100);
+  --destructive: oklch(0.25 0.05 25);
+  --destructive-foreground: oklch(0.99 0.005 100);
 
-  --border: oklch(0.85 0.01 240 / 0.7);
-  --input: oklch(0.92 0.008 240);
-  --ring: oklch(0.6 0.22 25);
+  --border: oklch(1 0 0 / 0.25);
+  --input: oklch(0.42 0.19 25);
+  --ring: oklch(0.99 0.005 100);
 
   --gradient-hero: radial-gradient(
       ellipse 80% 60% at 50% 0%,
-      oklch(0.6 0.22 25 / 0.15) 0%,
+      oklch(1 0 0 / 0.18) 0%,
       transparent 60%
     ),
-    radial-gradient(ellipse 60% 40% at 20% 100%, oklch(0.6 0.22 25 / 0.1) 0%, transparent 60%);
-  --shadow-glow: 0 10px 40px -10px oklch(0.6 0.22 25 / 0.4);
-  --shadow-card: 0 8px 30px -12px oklch(0.16 0.01 240 / 0.15);
+    radial-gradient(ellipse 60% 40% at 20% 100%, oklch(1 0 0 / 0.1) 0%, transparent 60%);
+  --shadow-glow: 0 10px 40px -10px oklch(1 0 0 / 0.4);
+  --shadow-card: 0 8px 30px -12px oklch(0 0 0 / 0.35);
 }
+
 
 
 .dark {
