@@ -14,7 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      leads: {
+        Row: {
+          addons: Json
+          created_at: string
+          email: string | null
+          id: string
+          long_videos: number
+          name: string
+          phone: string
+          plan_summary: string | null
+          reels: number
+          source: string | null
+          total_amount: number
+        }
+        Insert: {
+          addons?: Json
+          created_at?: string
+          email?: string | null
+          id?: string
+          long_videos?: number
+          name: string
+          phone: string
+          plan_summary?: string | null
+          reels?: number
+          source?: string | null
+          total_amount?: number
+        }
+        Update: {
+          addons?: Json
+          created_at?: string
+          email?: string | null
+          id?: string
+          long_videos?: number
+          name?: string
+          phone?: string
+          plan_summary?: string | null
+          reels?: number
+          source?: string | null
+          total_amount?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
