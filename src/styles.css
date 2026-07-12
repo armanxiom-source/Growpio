@@ -144,6 +144,12 @@ body {
 }
 .animate-breathe { animation: breathe 2.4s ease-in-out infinite; }
 
+@keyframes liquid-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-liquid-fade-in { animation: liquid-fade-in 1.2s ease-out both; }
+
 @media (prefers-reduced-motion: reduce) {
   .animate-breathe { animation: none; }
   * { scroll-behavior: auto !important; }
