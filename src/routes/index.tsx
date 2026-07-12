@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <main className="relative z-10 min-h-screen text-foreground overflow-x-hidden">
       <Navbar />
       <Hero />
       <PlanBuilder />
