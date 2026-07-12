@@ -270,7 +270,7 @@ export function LiquidBackground() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       style={{
         background:
           "radial-gradient(ellipse 90% 70% at 50% -10%, rgba(76, 29, 149, 0.35) 0%, transparent 60%), radial-gradient(ellipse 70% 50% at 100% 100%, rgba(14, 116, 144, 0.22) 0%, transparent 60%), linear-gradient(180deg, #07060f 0%, #0a0716 50%, #050410 100%)",
