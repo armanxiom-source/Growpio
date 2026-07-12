@@ -127,8 +127,10 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
+      <LiquidBackground />
       <SmoothScroll />
       <ScrollProgress />
+
       <Outlet />
       <Toaster position="top-right" theme="dark" richColors />
     </QueryClientProvider>
