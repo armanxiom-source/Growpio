@@ -14,7 +14,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
-import { LiquidBackground } from "@/components/site/LiquidBackground";
 
 const SITE_TITLE = "Real Estate Video Marketing — Reels That Sell Properties";
 const SITE_DESC =
@@ -127,10 +126,8 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <LiquidBackground />
       <SmoothScroll />
       <ScrollProgress />
-
       <Outlet />
       <Toaster position="top-right" theme="dark" richColors />
     </QueryClientProvider>
