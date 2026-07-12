@@ -41,8 +41,8 @@ export function LiquidBackground() {
         c.style.width = `${w}px`;
         c.style.height = `${h}px`;
       }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      rctx.setTransform(dpr, 0, 0, rctx ? dpr : 1, 0, 0);
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rx.setTransform(dpr, 0, 0, rctx ? dpr : 1, 0, 0);
     };
     resize();
     window.addEventListener("resize", resize);
@@ -161,8 +161,8 @@ export function LiquidBackground() {
       const idleFactor = clamp(idleFor / 1200, 0, 1); // 0 = active, 1 = fully idle
 
       // --- Metaball layer ---
-      ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = "lighter";
+      cx.clearRect(0, 0, w, h);
+      cx.globalCompositeOperation = "lighter";
 
       for (let i = 0; i < blobs.length; i++) {
         const b = blobs[i];
@@ -199,33 +199,33 @@ export function LiquidBackground() {
         // Draw as radial gradient — soft, additive
         const gx = b.x + stretchX * 0.3;
         const gy = b.y + stretchY * 0.3;
-        const grd = ctx.createRadialGradient(gx, gy, 0, gx, gy, R);
+        const grd = cx.createRadialGradient(gx, gy, 0, gx, gy, R);
         grd.addColorStop(0, b.color);
         grd.addColorStop(0.55, b.color.replace(/[\d.]+\)$/, "0.18)"));
         grd.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = grd;
-        ctx.beginPath();
-        ctx.ellipse(gx, gy, R * (1 + Math.abs(stretchX) * 0.002), R * (1 + Math.abs(stretchY) * 0.002), 0, 0, Math.PI * 2);
-        ctx.fill();
+        cx.fillStyle = grd;
+        cx.beginPath();
+        cx.ellipse(gx, gy, R * (1 + Math.abs(stretchX) * 0.002), R * (1 + Math.abs(stretchY) * 0.002), 0, 0, Math.PI * 2);
+        cx.fill();
       }
 
       // Cursor glow — brightens on movement
       if (mouse.active) {
         const glowR = 180 + Math.min(160, speed * 20);
-        const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, glowR);
+        const glow = cx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, glowR);
         glow.addColorStop(0, "rgba(196, 181, 253, 0.55)");
         glow.addColorStop(0.4, "rgba(139, 92, 246, 0.22)");
         glow.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(mouse.x, mouse.y, glowR, 0, Math.PI * 2);
-        ctx.fill();
+        cx.fillStyle = glow;
+        cx.beginPath();
+        cx.arc(mouse.x, mouse.y, glowR, 0, Math.PI * 2);
+        cx.fill();
       }
 
-      ctx.globalCompositeOperation = "source-over";
+      cx.globalCompositeOperation = "source-over";
 
       // --- Ripple + particle layer (crisper, no heavy blur) ---
-      rctx.clearRect(0, 0, w, h);
+      rx.clearRect(0, 0, w, h);
 
       // Ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
@@ -234,11 +234,11 @@ export function LiquidBackground() {
         const p = rp.life / rp.maxLife;
         if (p >= 1) { ripples.splice(i, 1); continue; }
         const r = rp.r + p * 220;
-        rctx.beginPath();
-        rctx.arc(rp.x, rp.y, r, 0, Math.PI * 2);
-        rctx.strokeStyle = `rgba(196, 181, 253, ${(1 - p) * 0.18})`;
-        rctx.lineWidth = 1.2;
-        rctx.stroke();
+        rx.beginPath();
+        rx.arc(rp.x, rp.y, r, 0, Math.PI * 2);
+        rx.strokeStyle = `rgba(196, 181, 253, ${(1 - p) * 0.18})`;
+        rx.lineWidth = 1.2;
+        rx.stroke();
       }
 
       // Orbiting particles
@@ -246,10 +246,10 @@ export function LiquidBackground() {
         p.a += p.s * 0.008 * dt;
         const px = mouse.x + Math.cos(p.a + t * 0.2) * p.r;
         const py = mouse.y + Math.sin(p.a + t * 0.2) * p.r;
-        rctx.fillStyle = `rgba(226, 232, 240, ${0.35 * (1 - idleFactor * 0.6)})`;
-        rctx.beginPath();
-        rctx.arc(px, py, p.size, 0, Math.PI * 2);
-        rctx.fill();
+        rx.fillStyle = `rgba(226, 232, 240, ${0.35 * (1 - idleFactor * 0.6)})`;
+        rx.beginPath();
+        rx.arc(px, py, p.size, 0, Math.PI * 2);
+        rx.fill();
       }
 
       raf = requestAnimationFrame(loop);
