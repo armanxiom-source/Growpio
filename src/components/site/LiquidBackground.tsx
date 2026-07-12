@@ -19,9 +19,11 @@ export function LiquidBackground() {
     const ripple = rippleRef.current;
     if (!canvas || !ripple) return;
 
-    const ctx = canvas.getContext("2d", { alpha: true });
-    const rctx = ripple.getContext("2d", { alpha: true });
+    const ctx = canvas.getContext("2d", { alpha: true }) as CanvasRenderingContext2D | null;
+    const rctx = ripple.getContext("2d", { alpha: true }) as CanvasRenderingContext2D | null;
     if (!ctx || !rctx) return;
+    const cx: CanvasRenderingContext2D = ctx;
+    const rx: CanvasRenderingContext2D = rctx;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Cap DPR for perf; mid-range laptops hate 3x.
