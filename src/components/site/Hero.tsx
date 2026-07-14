@@ -64,9 +64,8 @@ export function Hero() {
           transition={{ delay: 0.7, duration: 0.6 }}
           className="mt-6 max-w-2xl mx-auto text-base md:text-lg text-muted-foreground"
         >
-          Full-service reels from just{" "}
-          <span className="text-foreground font-semibold">₹{site.reelPrice.toLocaleString("en-IN")}</span>{" "}
-          — we shoot, edit, post & market so you close more deals in {site.city}.
+          Premium property shoots, cinematic videos, branding, websites & digital marketing that help builders and developers grow across India — starting at{" "}
+          <span className="text-foreground font-semibold">₹{site.reelPrice.toLocaleString("en-IN")}</span> per reel.
         </motion.p>
 
         <StatsRow />
@@ -78,10 +77,10 @@ export function Hero() {
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
         >
           <MagneticButton href="#builder" variant="primary">
-            Build Custom Plan
+            Book a Free Consultation
           </MagneticButton>
-          <MagneticButton href="#plans" variant="ghost">
-            View Fixed Plans
+          <MagneticButton href="#work" variant="ghost">
+            View Our Work
           </MagneticButton>
         </motion.div>
       </div>
