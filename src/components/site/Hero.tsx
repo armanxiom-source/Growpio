@@ -37,12 +37,12 @@ export function Hero() {
         >
           <span>🏆</span>
           <span className="font-medium">
-            {site.city}'s {site.tagline}
+            India's Premium Real Estate Media Agency
           </span>
         </motion.div>
 
         <h1 className="mt-8 font-display font-extrabold text-5xl md:text-7xl lg:text-8xl leading-[0.95]">
-          <span className="block">Beat Your Competitor.</span>
+          <span className="block">India's Premium Media Agency.</span>
           <span className="block mt-2 text-primary">
             {words.map((w, i) => (
               <motion.span
