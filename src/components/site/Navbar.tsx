@@ -15,6 +15,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const { theme, mounted } = useTheme();
+  const logoSrc = mounted && theme === "light" ? site.logoLight : site.logoDark;
 
   useEffect(() => {
     let lastY = 0;
