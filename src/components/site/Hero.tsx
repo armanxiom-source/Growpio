@@ -23,7 +23,7 @@ function useInView<T extends HTMLElement>() {
   return { ref, seen };
 }
 
-const words = ["Reels", "That", "Sell", "Properties", "Faster."];
+const words = ["We", "Grow", "Real", "Estate", "Brands."];
 
 export function Hero() {
   return (
