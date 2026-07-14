@@ -114,7 +114,7 @@ export function Navbar() {
             onClick={() => setOpen(false)}
             className="mt-4 inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground"
           >
-            Build Your Plan →
+            Book Free Consultation →
           </a>
         </nav>
       </div>
