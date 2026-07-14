@@ -1,12 +1,15 @@
-import { Instagram, Youtube, Mail, Phone } from "lucide-react";
+import { Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
 import { site } from "@/lib/site-config";
+import { useTheme } from "./ThemeToggle";
 
 export function Footer() {
+  const { theme, mounted } = useTheme();
+  const logoSrc = mounted && theme === "light" ? site.logoLight : site.logoDark;
   return (
     <footer className="relative border-t border-border py-12 mt-10">
       <div className="mx-auto max-w-7xl px-5 md:px-8 grid md:grid-cols-3 gap-8">
         <div>
-          <img src={site.logo} alt={`${site.brandName} logo`} className="h-10 w-auto" />
+          <img src={logoSrc} alt={`${site.brandName} logo`} className="h-10 w-auto" />
           <p className="mt-3 text-sm text-muted-foreground max-w-xs">
             {site.tagline}. Premium real estate media, branding & marketing across {site.city}.
           </p>
