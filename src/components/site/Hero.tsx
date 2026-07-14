@@ -93,7 +93,7 @@ function StatsRow() {
   return (
     <div
       ref={ref}
-      className="mt-12 mx-auto max-w-3xl card-surface rounded-2xl px-6 md:px-10 py-6 md:py-8 grid grid-cols-3 gap-4 md:gap-8"
+      className="mt-12 mx-auto max-w-4xl card-surface rounded-2xl px-6 md:px-10 py-6 md:py-8 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8"
     >
       {site.stats.map((s, i) => (
         <div key={i} className="text-center min-w-0">
