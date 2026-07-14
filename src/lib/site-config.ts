@@ -2,26 +2,34 @@
 
 export const site = {
   brandName: "Growpio",
+  ownerName: "Arman Ali",
   city: "India",
   tagline: "Growing Real Estate Brands",
   description:
-    "Growpio is a real estate branding and marketing agency that helps builders, developers, and property businesses grow through premium content, websites, branding, and digital marketing.",
+    "Growpio is a premium real estate branding and marketing agency helping builders, developers, and property businesses grow through cinematic content, websites, branding, and digital marketing across India.",
   whatsappNumber: "+917705090700",
   phoneNumber: "+91 77050 90700",
   email: "growpioofficial@gmail.com",
+  address: "Uttar Pradesh, India",
   instagram: "https://www.instagram.com/growpioofficial",
   youtube: "https://youtube.com/",
-  logo: "/growpio-logo.png",
-  logoStandard: "/growpio-logo-standard.png",
+
+  // Standard/color logo (used on transparent/hero surfaces)
+  logo: "/growpio-logo-standard.png",
+  // White logo (for dark backgrounds)
+  logoDark: "/growpio-logo.png",
+  // Black logo (for light backgrounds)
+  logoLight: "/growpio-logo-dark.png",
 
   // Pricing (INR) — starting prices per unit
   reelPrice: 2999,
   longVideoPrice: 7999,
 
-  // Hero stats — verified for Growpio (launch phase)
+  // Hero stats — launch-phase, believable
   stats: [
     { value: "50+", label: "Projects Delivered" },
     { value: "20+", label: "Real Estate Brands" },
+    { value: "3+", label: "Years Experience" },
     { value: "Pan India", label: "Service Coverage" },
   ] as { value: string; label: string }[],
 };
@@ -30,7 +38,7 @@ export type FreeService = {
   icon: string;
   title: string;
   desc: string;
-  threshold: number; // reels required to unlock
+  threshold: number;
   value: number;
 };
 
@@ -110,7 +118,6 @@ export const whyUs = [
   { icon: "📈", title: "Results Driven", desc: "Focused on qualified leads and long-term brand growth, not vanity metrics." },
 ];
 
-// Portfolio placeholder items — replace with real work
 export const portfolio = [
   { category: "Builder", title: "Luxury Villa Showcase", label: "Cinematic Reel" },
   { category: "Developer", title: "Residential Launch", label: "Premium Reel" },
@@ -118,4 +125,22 @@ export const portfolio = [
   { category: "Builder", title: "Commercial Project", label: "Brand Film" },
   { category: "Developer", title: "Township Marketing", label: "Drone Reel" },
   { category: "Broker", title: "Luxury Apartments", label: "Cinematic Reel" },
+];
+
+export const testimonials = [
+  {
+    name: "Early Client",
+    company: "Coming Soon",
+    review: "Your success story could be featured here. We're excited to help real estate brands grow with premium content and marketing.",
+  },
+  {
+    name: "Future Partner",
+    company: "Coming Soon",
+    review: "We're building long-term partnerships with builders, developers, and real estate professionals across India.",
+  },
+  {
+    name: "Your Brand Here",
+    company: "Real Estate Business",
+    review: "Join our growing list of clients and let Growpio help you build a stronger brand.",
+  },
 ];

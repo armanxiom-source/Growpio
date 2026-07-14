@@ -23,7 +23,7 @@ function useInView<T extends HTMLElement>() {
   return { ref, seen };
 }
 
-const words = ["Reels", "That", "Sell", "Properties", "Faster."];
+const words = ["We", "Grow", "Real", "Estate", "Brands."];
 
 export function Hero() {
   return (
@@ -37,12 +37,12 @@ export function Hero() {
         >
           <span>🏆</span>
           <span className="font-medium">
-            {site.city}'s {site.tagline}
+            India's Premium Real Estate Media Agency
           </span>
         </motion.div>
 
         <h1 className="mt-8 font-display font-extrabold text-5xl md:text-7xl lg:text-8xl leading-[0.95]">
-          <span className="block">Beat Your Competitor.</span>
+          <span className="block">India's Premium Media Agency.</span>
           <span className="block mt-2 text-primary">
             {words.map((w, i) => (
               <motion.span
@@ -64,9 +64,8 @@ export function Hero() {
           transition={{ delay: 0.7, duration: 0.6 }}
           className="mt-6 max-w-2xl mx-auto text-base md:text-lg text-muted-foreground"
         >
-          Full-service reels from just{" "}
-          <span className="text-foreground font-semibold">₹{site.reelPrice.toLocaleString("en-IN")}</span>{" "}
-          — we shoot, edit, post & market so you close more deals in {site.city}.
+          Premium property shoots, cinematic videos, branding, websites & digital marketing that help builders and developers grow across India — starting at{" "}
+          <span className="text-foreground font-semibold">₹{site.reelPrice.toLocaleString("en-IN")}</span> per reel.
         </motion.p>
 
         <StatsRow />
@@ -78,10 +77,10 @@ export function Hero() {
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
         >
           <MagneticButton href="#builder" variant="primary">
-            Build Custom Plan
+            Book a Free Consultation
           </MagneticButton>
-          <MagneticButton href="#plans" variant="ghost">
-            View Fixed Plans
+          <MagneticButton href="#work" variant="ghost">
+            View Our Work
           </MagneticButton>
         </motion.div>
       </div>
@@ -94,7 +93,7 @@ function StatsRow() {
   return (
     <div
       ref={ref}
-      className="mt-12 mx-auto max-w-3xl card-surface rounded-2xl px-6 md:px-10 py-6 md:py-8 grid grid-cols-3 gap-4 md:gap-8"
+      className="mt-12 mx-auto max-w-4xl card-surface rounded-2xl px-6 md:px-10 py-6 md:py-8 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8"
     >
       {site.stats.map((s, i) => (
         <div key={i} className="text-center min-w-0">

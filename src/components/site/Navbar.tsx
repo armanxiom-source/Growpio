@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { site } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { ThemeToggle, useTheme } from "./ThemeToggle";
 
 const links = [
   { n: "01", label: "Pricing", href: "#builder" },
@@ -14,6 +15,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const { theme, mounted } = useTheme();
+  const logoSrc = mounted && theme === "light" ? site.logoLight : site.logoDark;
 
   useEffect(() => {
     let lastY = 0;
@@ -42,7 +45,7 @@ export function Navbar() {
       >
         <div className="mx-auto max-w-7xl px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
           <a href="#top" className="flex items-center gap-2 font-display font-extrabold text-lg md:text-xl tracking-tight">
-            <img src={site.logo} alt={`${site.brandName} logo`} className="h-8 md:h-10 w-auto" />
+            <img src={logoSrc} alt={`${site.brandName} logo`} className="h-8 md:h-10 w-auto" />
             <span className="sr-only">{site.brandName}</span>
           </a>
           <nav className="hidden md:flex items-center gap-8">
@@ -60,19 +63,25 @@ export function Navbar() {
               </a>
             ))}
           </nav>
-          <a
-            href="#builder"
-            className="hidden md:inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_30px_-8px_var(--primary)] hover:brightness-110 transition"
-          >
-            Build Your Plan →
-          </a>
-          <button
-            onClick={() => setOpen((v) => !v)}
-            className="md:hidden h-10 w-10 grid place-items-center rounded-full border border-border"
-            aria-label="Toggle menu"
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle />
+            <a
+              href="#builder"
+              className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_30px_-8px_var(--primary)] hover:brightness-110 transition"
+            >
+              Book Free Consultation →
+            </a>
+          </div>
+          <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              onClick={() => setOpen((v) => !v)}
+              className="h-10 w-10 grid place-items-center rounded-full border border-border"
+              aria-label="Toggle menu"
+            >
+              {open ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -105,7 +114,7 @@ export function Navbar() {
             onClick={() => setOpen(false)}
             className="mt-4 inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground"
           >
-            Build Your Plan →
+            Book Free Consultation →
           </a>
         </nav>
       </div>
