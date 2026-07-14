@@ -15,9 +15,9 @@ import { Toaster } from "@/components/ui/sonner";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
 
-const SITE_TITLE = "Real Estate Video Marketing — Reels That Sell Properties";
+const SITE_TITLE = "Growpio | Real Estate Media & Marketing Agency in India";
 const SITE_DESC =
-  "Full-service short-form real estate video production. We shoot, edit, post & market so properties get seen and inquiries roll in.";
+  "Growpio helps builders, developers, and real estate brands grow with cinematic property videos, professional photography, branding, websites, and digital marketing across India.";
 
 function NotFoundComponent() {
   return (
@@ -93,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

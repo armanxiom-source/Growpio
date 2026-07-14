@@ -41,8 +41,9 @@ export function Navbar() {
         )}
       >
         <div className="mx-auto max-w-7xl px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
-          <a href="#top" className="font-display font-extrabold text-lg md:text-xl tracking-tight">
-            <span className="text-primary">◉</span> {site.brandName}
+          <a href="#top" className="flex items-center gap-2 font-display font-extrabold text-lg md:text-xl tracking-tight">
+            <img src={site.logo} alt={`${site.brandName} logo`} className="h-8 md:h-10 w-auto" />
+            <span className="sr-only">{site.brandName}</span>
           </a>
           <nav className="hidden md:flex items-center gap-8">
             {links.map((l) => (
