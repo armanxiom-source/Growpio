@@ -36,6 +36,9 @@ export function Footer() {
                 <Mail size={14} /> {site.email}
               </a>
             </li>
+            <li className="inline-flex items-center gap-2 text-muted-foreground">
+              <MapPin size={14} /> {site.address}
+            </li>
           </ul>
           <div className="mt-4 flex items-center gap-2">
             <a
