@@ -1,27 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { site } from "@/lib/site-config";
 import { MagneticButton } from "./MagneticButton";
 
-function useInView<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    if (!ref.current || seen) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setSeen(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, [seen]);
-  return { ref, seen };
-}
 
 const words = ["Reels", "That", "Sell", "Properties", "Faster."];
 
