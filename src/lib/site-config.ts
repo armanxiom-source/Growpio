@@ -21,8 +21,8 @@ export const site = {
   // Hero stats — verified for Growpio (launch phase)
   stats: [
     { value: "50+", label: "Projects Delivered" },
+    { value: "1M+", label: "Video Views" },
     { value: "20+", label: "Real Estate Brands" },
-    { value: "Pan India", label: "Service Coverage" },
   ] as { value: string; label: string }[],
 };
 
