@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { site } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { ThemeToggle, useTheme } from "./ThemeToggle";
 
 const links = [
   { n: "01", label: "Pricing", href: "#builder" },
@@ -41,10 +42,7 @@ export function Navbar() {
         )}
       >
         <div className="mx-auto max-w-7xl px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
-          <a href="#top" className="flex items-center gap-2 font-display font-extrabold text-lg md:text-xl tracking-tight">
-            <img src={site.logo} alt={`${site.brandName} logo`} className="h-8 md:h-10 w-auto" />
-            <span className="sr-only">{site.brandName}</span>
-          </a>
+          <BrandLink />
           <nav className="hidden md:flex items-center gap-8">
             {links.map((l) => (
               <a
@@ -60,21 +58,25 @@ export function Navbar() {
               </a>
             ))}
           </nav>
-          <a
-            href="#builder"
-            className="hidden md:inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_30px_-8px_var(--primary)] hover:brightness-110 transition"
-          >
-            Build Your Plan →
-          </a>
-          <button
-            onClick={() => setOpen((v) => !v)}
-            className="md:hidden h-10 w-10 grid place-items-center rounded-full border border-border"
-            aria-label="Toggle menu"
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <a
+              href="#builder"
+              className="hidden md:inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_30px_-8px_var(--primary)] hover:brightness-110 transition"
+            >
+              Build Your Plan →
+            </a>
+            <button
+              onClick={() => setOpen((v) => !v)}
+              className="md:hidden h-10 w-10 grid place-items-center rounded-full border border-border"
+              aria-label="Toggle menu"
+            >
+              {open ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
       </header>
+
 
       {/* Mobile menu */}
       <div
@@ -112,3 +114,15 @@ export function Navbar() {
     </>
   );
 }
+
+function BrandLink() {
+  const { theme } = useTheme();
+  const src = theme === "light" ? site.logoDark ?? site.logo : site.logoStandard ?? site.logo;
+  return (
+    <a href="#top" className="flex items-center gap-2 font-display font-extrabold text-lg md:text-xl tracking-tight">
+      <img src={src} alt={`${site.brandName} logo`} className="h-8 md:h-10 w-auto" />
+      <span className="sr-only">{site.brandName}</span>
+    </a>
+  );
+}
+

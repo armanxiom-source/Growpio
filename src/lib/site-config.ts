@@ -13,6 +13,7 @@ export const site = {
   youtube: "https://youtube.com/",
   logo: "/growpio-logo.png",
   logoStandard: "/growpio-logo-standard.png",
+  logoDark: "/growpio-logo-dark.png",
 
   // Pricing (INR) — starting prices per unit
   reelPrice: 2999,
@@ -21,8 +22,8 @@ export const site = {
   // Hero stats — verified for Growpio (launch phase)
   stats: [
     { value: "50+", label: "Projects Delivered" },
+    { value: "1000000+", label: "Video Views" },
     { value: "20+", label: "Real Estate Brands" },
-    { value: "Pan India", label: "Service Coverage" },
   ] as { value: string; label: string }[],
 };
 
