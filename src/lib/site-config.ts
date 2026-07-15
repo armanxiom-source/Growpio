@@ -13,6 +13,7 @@ export const site = {
   youtube: "https://youtube.com/",
   logo: "/growpio-logo.png",
   logoStandard: "/growpio-logo-standard.png",
+  logoDark: "/growpio-logo-dark.png",
 
   // Pricing (INR) — starting prices per unit
   reelPrice: 2999,
