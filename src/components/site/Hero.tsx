@@ -1,27 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { site } from "@/lib/site-config";
 import { MagneticButton } from "./MagneticButton";
 
-function useInView<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    if (!ref.current || seen) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setSeen(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, [seen]);
-  return { ref, seen };
-}
 
 const words = ["Reels", "That", "Sell", "Properties", "Faster."];
 
@@ -90,16 +71,12 @@ export function Hero() {
 }
 
 function StatsRow() {
-  const { ref, seen } = useInView<HTMLDivElement>();
   return (
-    <div
-      ref={ref}
-      className="mt-12 mx-auto max-w-3xl card-surface rounded-2xl px-6 md:px-10 py-6 md:py-8 grid grid-cols-3 gap-4 md:gap-8"
-    >
+    <div className="mt-12 mx-auto max-w-3xl card-surface rounded-2xl px-6 md:px-10 py-6 md:py-8 grid grid-cols-3 gap-4 md:gap-8">
       {site.stats.map((s, i) => (
         <div key={i} className="text-center min-w-0">
           <div className="tabular text-3xl md:text-5xl font-bold text-primary">
-            {seen ? <AnimatedStat value={s.value} /> : "—"}
+            <AnimatedStat value={s.value} delay={400 + i * 150} />
           </div>
           <div className="mt-1 text-[11px] md:text-xs uppercase tracking-wider text-muted-foreground">
             {s.label}
@@ -110,31 +87,47 @@ function StatsRow() {
   );
 }
 
-function AnimatedStat({ value }: { value: string }) {
+function formatStat(n: number, target: number): string {
+  if (target >= 1_000_000) {
+    const v = n / 1_000_000;
+    return (v >= 10 ? Math.round(v).toString() : v.toFixed(1).replace(/\.0$/, "")) + "M";
+  }
+  if (target >= 10_000) {
+    return Math.round(n / 1_000) + "K";
+  }
+  if (target >= 1_000) {
+    return Math.round(n).toLocaleString("en-IN");
+  }
+  return Number.isInteger(target) ? String(Math.round(n)) : n.toFixed(1);
+}
+
+function AnimatedStat({ value, delay = 0 }: { value: string; delay?: number }) {
   const match = value.match(/^([\d.]+)(.*)$/);
-  const [display, setDisplay] = useState(match ? "0" : value);
+  const target = match ? parseFloat(match[1]) : 0;
+  const suffix = match ? match[2] : "";
+  const [display, setDisplay] = useState(match ? formatStat(0, target) + suffix : value);
 
   useEffect(() => {
     if (!match) return;
-    const target = parseFloat(match[1]);
-    const suffix = match[2];
-    const duration = 1600;
-    const start = performance.now();
+    const duration = 1800;
     let raf = 0;
-    const format = (n: number) => {
-      if (target >= 1_000_000) return (n / 1_000_000).toFixed(n < 1_000_000 ? 1 : 0).replace(/\.0$/, "") + "M";
-      if (target >= 1_000) return Math.round(n / 1_000) + "K";
-      return Number.isInteger(target) ? String(Math.round(n)) : n.toFixed(1);
+    let startTs = 0;
+    const startTimer = window.setTimeout(() => {
+      const tick = (t: number) => {
+        if (!startTs) startTs = t;
+        const p = Math.min(1, (t - startTs) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        setDisplay(formatStat(target * eased, target) + suffix);
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, delay);
+    return () => {
+      window.clearTimeout(startTimer);
+      cancelAnimationFrame(raf);
     };
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setDisplay(format(target * eased) + suffix);
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [match]);
+  }, [value, delay]);
 
   return <>{display}</>;
 }
+
