@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { site } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { ThemeToggle, useTheme } from "./ThemeToggle";
 
 const links = [
   { n: "01", label: "Pricing", href: "#builder" },
