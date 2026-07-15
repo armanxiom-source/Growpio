@@ -114,3 +114,15 @@ export function Navbar() {
     </>
   );
 }
+
+function BrandLink() {
+  const { theme } = useTheme();
+  const src = theme === "light" ? site.logoDark ?? site.logo : site.logoStandard ?? site.logo;
+  return (
+    <a href="#top" className="flex items-center gap-2 font-display font-extrabold text-lg md:text-xl tracking-tight">
+      <img src={src} alt={`${site.brandName} logo`} className="h-8 md:h-10 w-auto" />
+      <span className="sr-only">{site.brandName}</span>
+    </a>
+  );
+}
+
