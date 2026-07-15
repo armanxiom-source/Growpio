@@ -111,7 +111,6 @@ function StatsRow() {
 }
 
 function AnimatedStat({ value }: { value: string }) {
-  // Parse numeric prefix for count-up, keep suffix (like +, M, Cr) as-is
   const match = value.match(/^([\d.]+)(.*)$/);
   const [display, setDisplay] = useState(match ? "0" : value);
 
@@ -119,16 +118,18 @@ function AnimatedStat({ value }: { value: string }) {
     if (!match) return;
     const target = parseFloat(match[1]);
     const suffix = match[2];
-    const duration = 1400;
+    const duration = 1600;
     const start = performance.now();
     let raf = 0;
+    const format = (n: number) => {
+      if (target >= 1_000_000) return (n / 1_000_000).toFixed(n < 1_000_000 ? 1 : 0).replace(/\.0$/, "") + "M";
+      if (target >= 1_000) return Math.round(n / 1_000) + "K";
+      return Number.isInteger(target) ? String(Math.round(n)) : n.toFixed(1);
+    };
     const tick = (t: number) => {
       const p = Math.min(1, (t - start) / duration);
       const eased = 1 - Math.pow(1 - p, 3);
-      const n = target * eased;
-      setDisplay(
-        (Number.isInteger(target) ? Math.round(n) : n.toFixed(1)) + suffix,
-      );
+      setDisplay(format(target * eased) + suffix);
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
