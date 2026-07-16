@@ -1,15 +1,20 @@
-import { useState } from "react";
-import { Play } from "lucide-react";
-import { portfolio } from "@/lib/site-config";
+import { useState, useMemo } from "react";
+import { Play, X } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { usePortfolioVideos, toEmbedUrl, type PortfolioVideo } from "@/hooks/use-content";
 
 const categories = ["All", "Builder", "Broker", "Developer"] as const;
 
 export function Portfolio() {
   const [cat, setCat] = useState<(typeof categories)[number]>("All");
-  const items = cat === "All" ? portfolio : portfolio.filter((p) => p.category === cat);
+  const [playing, setPlaying] = useState<PortfolioVideo | null>(null);
+  const { data = [], isLoading } = usePortfolioVideos();
+  const items = useMemo(
+    () => (cat === "All" ? data : data.filter((p) => p.category === cat)),
+    [cat, data],
+  );
 
   return (
     <section id="work" className="relative py-20 md:py-28 scroll-mt-16">
@@ -43,40 +48,74 @@ export function Portfolio() {
           ))}
         </Reveal>
 
-        <motion.div layout className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <AnimatePresence mode="popLayout">
-            {items.map((p, i) => (
-              <motion.div
-                key={`${cat}-${i}`}
-                layout
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.35, delay: i * 0.04 }}
-                className="group relative aspect-[9/16] card-surface rounded-2xl overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform"
-              >
-                {/* Placeholder — replace with real video / thumbnail */}
-                <div className="absolute inset-0 bg-gradient-to-br from-surface-2 via-surface to-surface-2 grid place-items-center">
-                  <div className="text-center px-6">
-                    <div className="mx-auto h-14 w-14 rounded-full bg-primary/20 border border-primary/40 grid place-items-center group-hover:scale-110 transition-transform">
-                      <Play className="text-primary ml-0.5" size={20} />
-                    </div>
-                    <div className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
-                      {p.title}
+        {isLoading ? (
+          <div className="mt-10 text-center text-sm text-muted-foreground">Loading videos…</div>
+        ) : items.length === 0 ? (
+          <div className="mt-10 text-center text-sm text-muted-foreground">
+            No videos yet. Add some in the admin panel.
+          </div>
+        ) : (
+          <motion.div layout className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <AnimatePresence mode="popLayout">
+              {items.map((p, i) => (
+                <motion.button
+                  key={p.id}
+                  layout
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.35, delay: i * 0.04 }}
+                  onClick={() => setPlaying(p)}
+                  className="group relative aspect-[9/16] card-surface rounded-2xl overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform text-left"
+                >
+                  {p.thumbnail_url ? (
+                    <img src={p.thumbnail_url} alt={p.title} loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  ) : (
+                    <div className="absolute inset-0 bg-gradient-to-br from-surface-2 via-surface to-surface-2" />
+                  )}
+                  <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition" />
+                  <div className="absolute inset-0 grid place-items-center">
+                    <div className="h-14 w-14 rounded-full bg-primary/90 grid place-items-center group-hover:scale-110 transition-transform shadow-2xl">
+                      <Play className="text-primary-foreground ml-0.5" size={22} fill="currentColor" />
                     </div>
                   </div>
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-background via-background/70 to-transparent">
-                  <div className="text-[10px] uppercase tracking-widest text-primary">
-                    {p.category}
+                  <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
+                    <div className="text-[10px] uppercase tracking-widest text-primary">{p.category}</div>
+                    <div className="mt-0.5 text-sm font-semibold text-white">{p.title}</div>
+                    <div className="text-[11px] text-white/70">{p.video_type_label}</div>
                   </div>
-                  <div className="mt-0.5 text-sm font-semibold">{p.label}</div>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                </motion.button>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
       </div>
+
+      <AnimatePresence>
+        {playing && (
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] bg-black/90 backdrop-blur grid place-items-center p-4"
+            onClick={() => setPlaying(null)}
+          >
+            <button onClick={() => setPlaying(null)}
+              className="absolute top-4 right-4 h-11 w-11 rounded-full bg-white/10 hover:bg-white/20 text-white grid place-items-center">
+              <X size={20} />
+            </button>
+            <div className="w-full max-w-md aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-2xl"
+              onClick={(e) => e.stopPropagation()}>
+              <iframe
+                src={toEmbedUrl(playing.video_url)}
+                allow="autoplay; encrypted-media; fullscreen"
+                allowFullScreen
+                className="w-full h-full"
+                title={playing.title}
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
