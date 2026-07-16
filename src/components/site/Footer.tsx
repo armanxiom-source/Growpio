@@ -20,8 +20,9 @@ export function Footer() {
         <div>
           <img src={logoSrc} alt={`${site.brandName} logo`} className="h-10 w-auto" />
           <p className="mt-3 text-sm text-muted-foreground max-w-xs">
-            {site.tagline}. Premium real estate media, branding & marketing across {site.city}.
+            {tagline}
           </p>
+
         </div>
         <div>
           <div className="text-xs uppercase tracking-widest text-muted-foreground">Navigate</div>
@@ -36,15 +37,16 @@ export function Footer() {
           <div className="text-xs uppercase tracking-widest text-muted-foreground">Contact</div>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <a href={`tel:${site.phoneNumber.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 hover:text-primary transition">
-                <Phone size={14} /> {site.phoneNumber}
+              <a href={`tel:${phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 hover:text-primary transition">
+                <Phone size={14} /> {phone}
               </a>
             </li>
             <li>
-              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 hover:text-primary transition">
-                <Mail size={14} /> {site.email}
+              <a href={`mailto:${email}`} className="inline-flex items-center gap-2 hover:text-primary transition">
+                <Mail size={14} /> {email}
               </a>
             </li>
+
           </ul>
           <div className="mt-4 flex items-center gap-2">
             <a
@@ -69,7 +71,7 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto max-w-7xl px-5 md:px-8 mt-10 pt-6 border-t border-border text-xs text-muted-foreground flex flex-wrap items-center justify-between gap-2">
-        <span>© {new Date().getFullYear()} {site.brandName}. All rights reserved.</span>
+        <span>{copyright}</span>
         <span>Made with intent.</span>
       </div>
     </footer>
