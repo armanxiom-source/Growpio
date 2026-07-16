@@ -7,7 +7,13 @@ import { useSiteSettings } from "@/hooks/use-content";
 
 export function Footer() {
   const { theme } = useTheme();
+  const { data: settings } = useSiteSettings();
+  const phone = settings?.phone ?? site.phoneNumber;
+  const email = settings?.email ?? site.email;
+  const tagline = settings?.footer_tagline ?? `${site.tagline}. Premium real estate media, branding & marketing across ${site.city}.`;
+  const copyright = settings?.copyright_text ?? `© ${new Date().getFullYear()} ${site.brandName}. All rights reserved.`;
   const logoSrc = theme === "light" ? site.logoDark : site.logoStandard;
+
   return (
     <footer className="relative border-t border-border py-12 mt-10">
       <div className="mx-auto max-w-7xl px-5 md:px-8 grid md:grid-cols-3 gap-8">
