@@ -14,6 +14,152 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_users: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      fixed_plan_features: {
+        Row: {
+          display_order: number
+          feature_text: string
+          id: string
+          plan_id: string
+        }
+        Insert: {
+          display_order?: number
+          feature_text: string
+          id?: string
+          plan_id: string
+        }
+        Update: {
+          display_order?: number
+          feature_text?: string
+          id?: string
+          plan_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fixed_plan_features_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "fixed_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fixed_plans: {
+        Row: {
+          badge_text: string | null
+          cta_text: string
+          display_order: number
+          id: string
+          plan_name: string
+          price: number
+          tagline: string
+          updated_at: string
+        }
+        Insert: {
+          badge_text?: string | null
+          cta_text?: string
+          display_order?: number
+          id?: string
+          plan_name: string
+          price?: number
+          tagline?: string
+          updated_at?: string
+        }
+        Update: {
+          badge_text?: string | null
+          cta_text?: string
+          display_order?: number
+          id?: string
+          plan_name?: string
+          price?: number
+          tagline?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      free_services: {
+        Row: {
+          description: string
+          display_order: number
+          icon: string
+          id: string
+          title: string
+          unlock_at_reels: number
+          updated_at: string
+          value_price: number
+        }
+        Insert: {
+          description?: string
+          display_order?: number
+          icon?: string
+          id?: string
+          title: string
+          unlock_at_reels?: number
+          updated_at?: string
+          value_price?: number
+        }
+        Update: {
+          description?: string
+          display_order?: number
+          icon?: string
+          id?: string
+          title?: string
+          unlock_at_reels?: number
+          updated_at?: string
+          value_price?: number
+        }
+        Relationships: []
+      }
+      hero_content: {
+        Row: {
+          badge_text: string
+          cta_primary_link: string
+          cta_primary_text: string
+          cta_secondary_link: string
+          cta_secondary_text: string
+          headline: string
+          id: string
+          subheadline: string
+          updated_at: string
+        }
+        Insert: {
+          badge_text?: string
+          cta_primary_link?: string
+          cta_primary_text?: string
+          cta_secondary_link?: string
+          cta_secondary_text?: string
+          headline?: string
+          id?: string
+          subheadline?: string
+          updated_at?: string
+        }
+        Update: {
+          badge_text?: string
+          cta_primary_link?: string
+          cta_primary_text?: string
+          cta_secondary_link?: string
+          cta_secondary_text?: string
+          headline?: string
+          id?: string
+          subheadline?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           addons: Json
@@ -56,12 +202,177 @@ export type Database = {
         }
         Relationships: []
       }
+      plan_builder_settings: {
+        Row: {
+          id: string
+          price_per_long_video: number
+          price_per_reel: number
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          price_per_long_video?: number
+          price_per_reel?: number
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          price_per_long_video?: number
+          price_per_reel?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      portfolio_videos: {
+        Row: {
+          category: string
+          display_order: number
+          id: string
+          is_featured: boolean
+          thumbnail_url: string
+          title: string
+          updated_at: string
+          video_type_label: string
+          video_url: string
+        }
+        Insert: {
+          category?: string
+          display_order?: number
+          id?: string
+          is_featured?: boolean
+          thumbnail_url?: string
+          title: string
+          updated_at?: string
+          video_type_label?: string
+          video_url?: string
+        }
+        Update: {
+          category?: string
+          display_order?: number
+          id?: string
+          is_featured?: boolean
+          thumbnail_url?: string
+          title?: string
+          updated_at?: string
+          video_type_label?: string
+          video_url?: string
+        }
+        Relationships: []
+      }
+      premium_addons: {
+        Row: {
+          description: string
+          display_order: number
+          icon: string
+          id: string
+          price: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          description?: string
+          display_order?: number
+          icon?: string
+          id?: string
+          price?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          description?: string
+          display_order?: number
+          icon?: string
+          id?: string
+          price?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          copyright_text: string
+          email: string
+          footer_tagline: string
+          id: string
+          phone: string
+          updated_at: string
+        }
+        Insert: {
+          copyright_text?: string
+          email?: string
+          footer_tagline?: string
+          id?: string
+          phone?: string
+          updated_at?: string
+        }
+        Update: {
+          copyright_text?: string
+          email?: string
+          footer_tagline?: string
+          id?: string
+          phone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      stats: {
+        Row: {
+          display_order: number
+          id: string
+          label: string
+          updated_at: string
+          value: string
+        }
+        Insert: {
+          display_order?: number
+          id?: string
+          label: string
+          updated_at?: string
+          value: string
+        }
+        Update: {
+          display_order?: number
+          id?: string
+          label?: string
+          updated_at?: string
+          value?: string
+        }
+        Relationships: []
+      }
+      why_us_features: {
+        Row: {
+          description: string
+          display_order: number
+          icon: string
+          id: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          description?: string
+          display_order?: number
+          icon?: string
+          id?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          description?: string
+          display_order?: number
+          icon?: string
+          id?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_admin: { Args: { _uid: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
