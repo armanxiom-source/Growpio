@@ -1,6 +1,9 @@
 import { Instagram, Youtube, Mail, Phone } from "lucide-react";
 import { site } from "@/lib/site-config";
 import { useTheme } from "./ThemeToggle";
+import { useSiteSettings } from "@/hooks/use-content";
+
+
 
 export function Footer() {
   const { theme } = useTheme();
