@@ -55,7 +55,7 @@ export function Portfolio() {
             No videos yet. Add some in the admin panel.
           </div>
         ) : (
-          <motion.div layout className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <motion.div layout className="mt-10 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
             <AnimatePresence mode="popLayout">
               {items.map((p, i) => (
                 <motion.button
