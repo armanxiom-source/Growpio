@@ -119,7 +119,7 @@ export function toEmbedUrl(url: string): string {
   if (!url) return "";
   // Google Drive file
   const drive = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-  if (drive) return `https://drive.google.com/file/d/${drive[1]}/preview`;
+  if (drive) return `https://drive.google.com/file/d/${drive[1]}/preview?autoplay=1`;
   const driveOpen = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
   if (driveOpen) return `https://drive.google.com/file/d/${driveOpen[1]}/preview`;
   // YouTube
