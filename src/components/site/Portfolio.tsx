@@ -80,10 +80,10 @@ export function Portfolio() {
                       <Play className="text-primary-foreground ml-0.5" size={22} fill="currentColor" />
                     </div>
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
-                    <div className="text-[10px] uppercase tracking-widest text-primary">{p.category}</div>
-                    <div className="mt-0.5 text-sm font-semibold text-white">{p.title}</div>
-                    <div className="text-[11px] text-white/70">{p.video_type_label}</div>
+                  <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+                    <div className="text-[9px] sm:text-[10px] uppercase tracking-widest text-primary">{p.category}</div>
+                    <div className="mt-0.5 text-[11px] sm:text-sm font-semibold text-white line-clamp-1">{p.title}</div>
+                    <div className="text-[10px] sm:text-[11px] text-white/70 line-clamp-1">{p.video_type_label}</div>
                   </div>
                 </motion.button>
               ))}
