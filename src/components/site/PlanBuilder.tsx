@@ -195,9 +195,9 @@ function Row({ label, value, accent }: { label: string; value: string; accent?: 
 function Stepper({ label, sublabel, value, onChange, unit }: { label: string; sublabel: string; value: number; onChange: (n: number) => void; unit: string }) {
   return (
     <div className="mt-6 first:mt-0">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-center sm:text-left">
         <div className="min-w-0"><div className="font-semibold">{label}</div><div className="text-xs text-muted-foreground mt-0.5">{sublabel}</div></div>
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center justify-center gap-3 shrink-0">
           <button onClick={() => onChange(Math.max(0, value - 1))} className="h-11 w-11 md:h-12 md:w-12 grid place-items-center rounded-full border border-border hover:border-primary hover:text-primary transition active:scale-95" aria-label={`Decrease ${label}`}><Minus size={16} /></button>
           <div className="min-w-[64px] text-center"><div className="tabular text-2xl font-bold">{value}</div><div className="text-[10px] uppercase tracking-wider text-muted-foreground">{unit}</div></div>
           <button onClick={() => onChange(Math.min(1000, value + 1))} className="h-11 w-11 md:h-12 md:w-12 grid place-items-center rounded-full bg-primary text-primary-foreground hover:brightness-110 transition active:scale-95" aria-label={`Increase ${label}`}><Plus size={16} /></button>
