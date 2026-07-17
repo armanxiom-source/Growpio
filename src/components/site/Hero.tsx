@@ -15,19 +15,19 @@ export function Hero() {
   const words = headline.split(/\s+/);
 
   return (
-    <section id="top" className="relative pt-32 md:pt-40 pb-20 md:pb-28 bg-hero overflow-hidden">
-      <div className="mx-auto max-w-6xl px-5 md:px-8 text-center">
+    <section id="top" className="relative pt-24 sm:pt-28 md:pt-36 pb-16 md:pb-24 bg-hero overflow-hidden">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 md:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 text-xs md:text-sm text-primary"
+          className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3.5 py-1.5 text-[11px] sm:text-xs md:text-sm text-primary"
         >
           <span>🏆</span>
           <span className="font-medium">{badge}</span>
         </motion.div>
 
-        <h1 className="mt-8 font-display font-extrabold text-5xl md:text-7xl lg:text-8xl leading-[0.95]">
+        <h1 className="mt-6 font-display font-extrabold text-[2.15rem] leading-[1.05] sm:text-5xl md:text-6xl lg:text-7xl tracking-tight">
           <span className="block text-primary">
             {words.map((w, i) => (
               <motion.span
@@ -35,7 +35,7 @@ export function Hero() {
                 initial={{ opacity: 0, y: 18, filter: "blur(8px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ delay: 0.15 + i * 0.05, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-block mr-3"
+                className="inline-block mr-2"
               >
                 {w}
               </motion.span>
@@ -47,7 +47,7 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7, duration: 0.6 }}
-          className="mt-6 max-w-2xl mx-auto text-base md:text-lg text-muted-foreground"
+          className="mt-5 max-w-xl mx-auto text-sm sm:text-base md:text-lg text-muted-foreground px-1"
         >
           {subheadline}
         </motion.p>
@@ -58,7 +58,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1, duration: 0.5 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3"
+          className="mt-8 flex flex-wrap items-center justify-center gap-3"
         >
           <MagneticButton href={ctaPrimary.link} variant="primary">{ctaPrimary.text}</MagneticButton>
           <MagneticButton href={ctaSecondary.link} variant="ghost">{ctaSecondary.text}</MagneticButton>
