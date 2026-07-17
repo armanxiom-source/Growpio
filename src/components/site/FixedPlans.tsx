@@ -22,7 +22,7 @@ export function FixedPlans() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid md:grid-cols-3 gap-5 md:gap-6">
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 md:gap-6 [&>*:nth-child(3)]:sm:col-span-2 [&>*:nth-child(3)]:sm:max-w-[calc(50%-0.625rem)] [&>*:nth-child(3)]:sm:mx-auto [&>*:nth-child(3)]:md:col-span-1 [&>*:nth-child(3)]:md:max-w-none">
           {plans.map((p, i) => {
             const popular = p.badge_text === "Most Popular";
             const own = features.filter((f) => f.plan_id === p.id);
