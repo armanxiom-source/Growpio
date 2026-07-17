@@ -76,13 +76,13 @@ function StatsRow() {
     { id: "c", label: "Real Estate Brands", value: "20+", display_order: 3 },
   ];
   return (
-    <div className="mt-12 mx-auto max-w-3xl card-surface rounded-2xl px-6 md:px-10 py-6 md:py-8 grid grid-cols-3 gap-4 md:gap-8">
+    <div className="mt-10 mx-auto max-w-2xl card-surface rounded-2xl px-4 sm:px-6 md:px-10 py-5 md:py-6 grid grid-cols-3 gap-3 sm:gap-6 md:gap-8">
       {stats.map((s, i) => (
         <div key={s.id} className="text-center min-w-0">
-          <div className="tabular text-3xl md:text-5xl font-bold text-primary">
+          <div className="tabular text-2xl sm:text-3xl md:text-5xl font-bold text-primary">
             <AnimatedStat value={s.value} delay={400 + i * 150} />
           </div>
-          <div className="mt-1 text-[11px] md:text-xs uppercase tracking-wider text-muted-foreground">
+          <div className="mt-1 text-[10px] sm:text-[11px] md:text-xs uppercase tracking-wider text-muted-foreground leading-tight">
             {s.label}
           </div>
         </div>
