@@ -102,6 +102,7 @@ function AnimatedStat({ value, delay = 0 }: { value: string; delay?: number }) {
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
+    setDisplay(0);
     if (!match) return;
     const duration = 1800;
     let raf = 0;
