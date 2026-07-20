@@ -8,14 +8,25 @@ export function Hero() {
   const { data: hero } = useHero();
   const badge = hero?.badge_text ?? `${site.city}'s ${site.tagline}`;
   const headline = hero?.headline ?? "Beat Your Competitor. Reels That Sell Properties Faster.";
-  const subheadline = hero?.subheadline ?? `Full-service reels from just ₹${site.reelPrice.toLocaleString("en-IN")} — we shoot, edit, post & market so you close more deals in ${site.city}.`;
-  const ctaPrimary = { text: hero?.cta_primary_text ?? "Build Custom Plan", link: hero?.cta_primary_link ?? "#builder" };
-  const ctaSecondary = { text: hero?.cta_secondary_text ?? "View Fixed Plans", link: hero?.cta_secondary_link ?? "#plans" };
+  const subheadline =
+    hero?.subheadline ??
+    `Full-service reels from just ₹${site.reelPrice.toLocaleString("en-IN")} — we shoot, edit, post & market so you close more deals in ${site.city}.`;
+  const ctaPrimary = {
+    text: hero?.cta_primary_text ?? "Build Custom Plan",
+    link: hero?.cta_primary_link ?? "#builder",
+  };
+  const ctaSecondary = {
+    text: hero?.cta_secondary_text ?? "View Fixed Plans",
+    link: hero?.cta_secondary_link ?? "#plans",
+  };
 
   const words = headline.split(/\s+/);
 
   return (
-    <section id="top" className="relative pt-24 sm:pt-28 md:pt-36 pb-16 md:pb-24 bg-hero overflow-hidden">
+    <section
+      id="top"
+      className="relative pt-24 sm:pt-28 md:pt-36 pb-16 md:pb-24 bg-hero overflow-hidden"
+    >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 md:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -60,8 +71,12 @@ export function Hero() {
           transition={{ delay: 1, duration: 0.5 }}
           className="mt-8 flex flex-wrap items-center justify-center gap-3"
         >
-          <MagneticButton href={ctaPrimary.link} variant="primary">{ctaPrimary.text}</MagneticButton>
-          <MagneticButton href={ctaSecondary.link} variant="ghost">{ctaSecondary.text}</MagneticButton>
+          <MagneticButton href={ctaPrimary.link} variant="primary">
+            {ctaPrimary.text}
+          </MagneticButton>
+          <MagneticButton href={ctaSecondary.link} variant="ghost">
+            {ctaSecondary.text}
+          </MagneticButton>
         </motion.div>
       </div>
     </section>
@@ -70,19 +85,21 @@ export function Hero() {
 
 function StatsRow() {
   const { data = [] } = useStats();
-  const stats = data.length ? data : [
-    { id: "a", label: "Projects Delivered", value: "50+", display_order: 1 },
-    { id: "b", label: "Content Views", value: "10M+", display_order: 2 },
-    { id: "c", label: "Real Estate Brands", value: "20+", display_order: 3 },
-  ];
+  const stats = data.length
+    ? data
+    : [
+        { id: "a", label: "Projects Delivered", value: "50+", display_order: 1 },
+        { id: "b", label: "Content Views", value: "10M+", display_order: 2 },
+        { id: "c", label: "Real Estate Brands", value: "20+", display_order: 3 },
+      ];
   return (
     <div className="mt-10 mx-auto max-w-2xl card-surface rounded-2xl px-4 sm:px-6 md:px-10 py-5 md:py-6 grid grid-cols-3 gap-3 sm:gap-6 md:gap-8">
       {stats.map((s, i) => (
         <div key={s.id} className="text-center min-w-0">
-          <div className="tabular text-2xl sm:text-3xl md:text-5xl font-bold text-primary">
+          <div className="font-display text-[1.7rem] leading-none sm:text-4xl md:text-5xl font-extrabold text-primary tracking-tight">
             <AnimatedStat value={s.value} delay={400 + i * 150} />
           </div>
-          <div className="mt-1 text-[10px] sm:text-[11px] md:text-xs uppercase tracking-wider text-muted-foreground leading-tight">
+          <div className="mt-2 font-display text-[10px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.08em] text-muted-foreground leading-tight">
             {s.label}
           </div>
         </div>
@@ -97,7 +114,8 @@ function AnimatedStat({ value, delay = 0 }: { value: string; delay?: number }) {
   const num = match ? parseFloat(match[1]) : 0;
   const magChar = match ? match[2].toUpperCase() : "";
   const rest = match ? match[3] : "";
-  const mag = magChar === "M" ? 1_000_000 : magChar === "K" ? 1_000 : magChar === "B" ? 1_000_000_000 : 1;
+  const mag =
+    magChar === "M" ? 1_000_000 : magChar === "K" ? 1_000 : magChar === "B" ? 1_000_000_000 : 1;
   const target = num * mag;
   const [display, setDisplay] = useState(0);
 
@@ -117,7 +135,10 @@ function AnimatedStat({ value, delay = 0 }: { value: string; delay?: number }) {
       };
       raf = requestAnimationFrame(tick);
     }, delay);
-    return () => { clearTimeout(timer); cancelAnimationFrame(raf); };
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
+    };
   }, [value, delay, target]);
 
   if (!match) return <>{value}</>;
@@ -125,8 +146,8 @@ function AnimatedStat({ value, delay = 0 }: { value: string; delay?: number }) {
   // Format based on magnitude used in the original label
   let formatted: string;
   if (magChar === "M") {
-    const v = display / 1_000_000;
-    formatted = (v >= 10 ? Math.round(v) : v.toFixed(1).replace(/\.0$/, "")) + "M";
+    const v = Math.floor(display / 1_000_000);
+    formatted = `${Math.min(Math.round(num), v)}M`;
   } else if (magChar === "K") {
     const v = display / 1_000;
     formatted = (v >= 10 ? Math.round(v) : v.toFixed(1).replace(/\.0$/, "")) + "K";
@@ -136,5 +157,10 @@ function AnimatedStat({ value, delay = 0 }: { value: string; delay?: number }) {
   } else {
     formatted = String(Math.round(display));
   }
-  return <>{formatted}{rest}</>;
+  return (
+    <>
+      {formatted}
+      {rest}
+    </>
+  );
 }

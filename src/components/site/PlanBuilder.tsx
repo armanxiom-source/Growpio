@@ -1,11 +1,12 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Minus, Plus, Lock, Check, FileDown, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { site } from "@/lib/site-config";
 import { Reveal } from "./Reveal";
-import { LeadModal } from "./LeadModal";
+import { LeadModal, type PlanData } from "./LeadModal";
 import { exportQuotationPDF } from "@/lib/pdf";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 import { usePlanBuilderSettings, useFreeServices, usePremiumAddons } from "@/hooks/use-content";
 
 function useAnimatedNumber(value: number) {
@@ -54,7 +55,54 @@ export function PlanBuilder() {
   const nextIn = nextService ? nextService.unlock_at_reels - reels : 0;
 
   const selectedAddonList = addons.filter((a) => selectedAddons.has(a.id));
-  const summary = `${reels} reels + ${longVideos} long videos${selectedAddons.size ? ` + ${selectedAddons.size} add-on(s)` : ""} = ₹${total.toLocaleString("en-IN")}/mo`;
+  const unlockedFreeValue = unlocked.reduce((sum, service) => sum + service.value_price, 0);
+  const summary = `${reels} reels + ${longVideos} long videos${selectedAddons.size ? ` + ${selectedAddons.size} add-on(s)` : ""}${unlocked.length ? ` + ${unlocked.length} free service(s) worth ₹${unlockedFreeValue.toLocaleString("en-IN")}` : ""} = ₹${total.toLocaleString("en-IN")}/mo`;
+
+  const planData: PlanData = useMemo(
+    () => ({
+      reels,
+      long_videos: longVideos,
+      reel_total: reelTotal,
+      long_video_total: longTotal,
+      addons: selectedAddonList.map((a) => ({ title: a.title, price: a.price })),
+      free_unlocked: unlocked.map((u) => ({ title: u.title, value: u.value_price, icon: u.icon })),
+      total_amount: total,
+      plan_summary: summary,
+    }),
+    [reels, longVideos, reelTotal, longTotal, selectedAddonList, unlocked, total, summary],
+  );
+
+  const previousUnlocked = useRef(unlocked.length);
+  const firstUnlockCheck = useRef(true);
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("growpio:plan-update", { detail: planData }));
+  }, [planData]);
+
+  useEffect(() => {
+    const openPlanModal = () => setModalOpen(true);
+    window.addEventListener("growpio:open-plan-modal", openPlanModal);
+    return () => window.removeEventListener("growpio:open-plan-modal", openPlanModal);
+  }, []);
+
+  useEffect(() => {
+    if (firstUnlockCheck.current) {
+      firstUnlockCheck.current = false;
+      previousUnlocked.current = unlocked.length;
+      return;
+    }
+
+    if (unlocked.length > previousUnlocked.current) {
+      const newlyUnlocked = unlocked.slice(previousUnlocked.current);
+      newlyUnlocked.forEach((service) => {
+        toast.success(`${service.icon} Free service unlocked`, {
+          description: `${service.title} worth ₹${service.value_price.toLocaleString("en-IN")} added free.`,
+          duration: 4500,
+        });
+      });
+    }
+    previousUnlocked.current = unlocked.length;
+  }, [unlocked]);
 
   const handleExport = () =>
     exportQuotationPDF({
@@ -295,17 +343,7 @@ export function PlanBuilder() {
         </div>
       </div>
 
-      <LeadModal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        planData={{
-          reels,
-          long_videos: longVideos,
-          addons: selectedAddonList.map((a) => ({ title: a.title, price: a.price })),
-          total_amount: total,
-          plan_summary: summary,
-        }}
-      />
+      <LeadModal open={modalOpen} onClose={() => setModalOpen(false)} planData={planData} />
     </section>
   );
 }
