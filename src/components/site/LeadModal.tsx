@@ -5,13 +5,78 @@ import { toast } from "sonner";
 import { submitLead } from "@/lib/leads";
 import { site } from "@/lib/site-config";
 
-type PlanData = {
+export type PlanData = {
   reels: number;
   long_videos: number;
+  reel_total: number;
+  long_video_total: number;
   addons: { title: string; price: number }[];
+  free_unlocked: { title: string; value: number; icon?: string }[];
   total_amount: number;
   plan_summary: string;
 };
+
+const formatCurrency = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
+
+function buildWhatsAppMessage({
+  name,
+  phone,
+  email,
+  planData,
+}: {
+  name: string;
+  phone: string;
+  email?: string;
+  planData: PlanData;
+}) {
+  const lines = [
+    `🏠 *New Lead — ${site.brandName}*`,
+    "",
+    `👤 *Name:* ${name}`,
+    `📞 *Phone:* ${phone}`,
+  ];
+
+  if (email) lines.push(`📧 *Email:* ${email}`);
+
+  lines.push("", "📹 *Custom Plan Details:*");
+
+  if (planData.reels > 0) {
+    lines.push(`• Reels: ${planData.reels}/month @ ${formatCurrency(planData.reel_total)}`);
+  }
+
+  if (planData.long_videos > 0) {
+    lines.push(
+      `• Long Videos: ${planData.long_videos}/month @ ${formatCurrency(planData.long_video_total)}`,
+    );
+  }
+
+  if (planData.addons.length > 0) {
+    lines.push("", `✨ *Premium Add-ons (${planData.addons.length}):*`);
+    planData.addons.forEach((addon) => {
+      lines.push(`• ${addon.title} — ${formatCurrency(addon.price)}`);
+    });
+  }
+
+  if (planData.free_unlocked.length > 0) {
+    const freeTotal = planData.free_unlocked.reduce((sum, item) => sum + item.value, 0);
+    lines.push("", `🎁 *Free Services Unlocked (${planData.free_unlocked.length}):*`);
+    planData.free_unlocked.forEach((service) => {
+      lines.push(
+        `• ${service.icon ? `${service.icon} ` : ""}${service.title} — worth ${formatCurrency(service.value)}`,
+      );
+    });
+    lines.push(`• Total Free Value: ${formatCurrency(freeTotal)}`);
+  }
+
+  lines.push(
+    "",
+    `💰 *Monthly Total: ${formatCurrency(planData.total_amount)}*`,
+    "",
+    "_Sent from growpio.vercel.app_",
+  );
+
+  return lines.join("\n");
+}
 
 export function LeadModal({
   open,
@@ -65,9 +130,14 @@ export function LeadModal({
       });
       toast.success("Enquiry sent — we'll reach out within 24 hours.");
 
-      // WhatsApp deep link
+      // WhatsApp deep link with the same real plan data saved in the lead backend.
       const msg = encodeURIComponent(
-        `Hi ${site.brandName}, I just submitted an enquiry.\n\nName: ${name}\nPlan: ${planData.plan_summary}`,
+        buildWhatsAppMessage({
+          name: name.trim(),
+          phone: phone.trim(),
+          email: email.trim() || undefined,
+          planData,
+        }),
       );
       const wa = `https://wa.me/${site.whatsappNumber.replace(/\D/g, "")}?text=${msg}`;
       window.open(wa, "_blank", "noopener");
@@ -148,6 +218,15 @@ export function LeadModal({
 
               <div className="rounded-lg bg-surface-2/60 border border-border px-3 py-2 text-xs text-muted-foreground">
                 {planData.plan_summary}
+                {planData.free_unlocked.length > 0 && (
+                  <span className="mt-1 block text-primary">
+                    {planData.free_unlocked.length} free service(s) unlocked · ₹
+                    {planData.free_unlocked
+                      .reduce((sum, item) => sum + item.value, 0)
+                      .toLocaleString("en-IN")}{" "}
+                    free value
+                  </span>
+                )}
               </div>
 
               <button
