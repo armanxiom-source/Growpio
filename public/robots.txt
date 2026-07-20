@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /admin/login
+
+Sitemap: https://growpio.com/sitemap.xml
+Sitemap: https://growpio.com/image-sitemap.xml
