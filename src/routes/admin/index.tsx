@@ -434,7 +434,12 @@ function SocialLinksAdmin() {
       placeholder: "Instagram, YouTube, Facebook, LinkedIn, Website",
     },
     { key: "label", label: "Button Label", type: "text", placeholder: "Instagram" },
-    { key: "url", label: "Full Link", type: "text", placeholder: "https://instagram.com/yourpage" },
+    {
+      key: "url",
+      label: "Full Backend Link (controls the footer icon)",
+      type: "text",
+      placeholder: "https://youtube.com/@yourchannel or https://instagram.com/yourpage",
+    },
     {
       key: "icon",
       label: "Icon Name or Emoji",
@@ -450,6 +455,8 @@ function SocialLinksAdmin() {
         icon={<Share2 size={20} />}
         title="Footer Social Media Links"
         lines={[
+          "Instagram and YouTube rows control the existing footer icons directly",
+          "Click Edit on the YouTube row, paste your channel/video link in Full Backend Link, then Save",
           "Add Instagram, YouTube, Facebook, LinkedIn, website or any other link",
           "Use Show in Footer to hide/show without deleting",
           "Use Icon Name for known platforms or paste an emoji for custom links",
