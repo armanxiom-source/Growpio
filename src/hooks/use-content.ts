@@ -12,42 +12,96 @@ export type HeroContent = {
   cta_secondary_link: string;
 };
 export type Stat = { id: string; label: string; value: string; display_order: number };
-export type PlanBuilderSettings = { id: string; price_per_reel: number; price_per_long_video: number };
+export type PlanBuilderSettings = {
+  id: string;
+  price_per_reel: number;
+  price_per_long_video: number;
+};
 export type FreeService = {
-  id: string; icon: string; title: string; description: string;
-  unlock_at_reels: number; value_price: number; display_order: number;
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+  unlock_at_reels: number;
+  value_price: number;
+  display_order: number;
 };
 export type PremiumAddon = {
-  id: string; icon: string; title: string; description: string;
-  price: number; display_order: number;
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+  price: number;
+  display_order: number;
 };
 export type FixedPlan = {
-  id: string; plan_name: string; tagline: string; price: number;
-  badge_text: string | null; cta_text: string; display_order: number;
+  id: string;
+  plan_name: string;
+  tagline: string;
+  price: number;
+  badge_text: string | null;
+  cta_text: string;
+  display_order: number;
 };
 export type FixedPlanFeature = {
-  id: string; plan_id: string; feature_text: string; display_order: number;
+  id: string;
+  plan_id: string;
+  feature_text: string;
+  display_order: number;
 };
 export type PortfolioVideo = {
-  id: string; title: string; category: string; video_type_label: string;
-  video_url: string; thumbnail_url: string; is_featured: boolean; display_order: number;
+  id: string;
+  title: string;
+  category: string;
+  video_type_label: string;
+  video_url: string;
+  thumbnail_url: string;
+  is_featured: boolean;
+  display_order: number;
 };
 export type WhyUsFeature = {
-  id: string; icon: string; title: string; description: string; display_order: number;
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+  display_order: number;
 };
 export type SiteSettings = {
-  id: string; phone: string; email: string; footer_tagline: string; copyright_text: string;
+  id: string;
+  phone: string;
+  email: string;
+  footer_tagline: string;
+  copyright_text: string;
+};
+export type SocialLink = {
+  id: string;
+  platform: string;
+  label: string;
+  url: string;
+  icon: string;
+  is_enabled: boolean;
+  display_order: number;
 };
 
 const TABLES = [
-  "hero_content", "stats", "plan_builder_settings", "free_services",
-  "premium_addons", "fixed_plans", "fixed_plan_features",
-  "portfolio_videos", "why_us_features", "site_settings",
+  "hero_content",
+  "stats",
+  "plan_builder_settings",
+  "free_services",
+  "premium_addons",
+  "fixed_plans",
+  "fixed_plan_features",
+  "portfolio_videos",
+  "why_us_features",
+  "site_settings",
+  "social_links",
 ] as const;
 
 async function fetchOrdered<T>(table: string): Promise<T[]> {
   const { data, error } = await (supabase as any)
-    .from(table).select("*").order("display_order", { ascending: true });
+    .from(table)
+    .select("*")
+    .order("display_order", { ascending: true });
   if (error) throw error;
   return (data ?? []) as T[];
 }
@@ -57,26 +111,56 @@ async function fetchSingle<T>(table: string): Promise<T | null> {
   return (data ?? null) as T | null;
 }
 
-export const useHero = () => useQuery({ queryKey: ["hero_content"], queryFn: () => fetchSingle<HeroContent>("hero_content") });
-export const useStats = () => useQuery({ queryKey: ["stats"], queryFn: () => fetchOrdered<Stat>("stats") });
+export const useHero = () =>
+  useQuery({ queryKey: ["hero_content"], queryFn: () => fetchSingle<HeroContent>("hero_content") });
+export const useStats = () =>
+  useQuery({ queryKey: ["stats"], queryFn: () => fetchOrdered<Stat>("stats") });
 export const usePlanBuilderSettings = () =>
-  useQuery({ queryKey: ["plan_builder_settings"], queryFn: () => fetchSingle<PlanBuilderSettings>("plan_builder_settings") });
-export const useFreeServices = () => useQuery({ queryKey: ["free_services"], queryFn: () => fetchOrdered<FreeService>("free_services") });
-export const usePremiumAddons = () => useQuery({ queryKey: ["premium_addons"], queryFn: () => fetchOrdered<PremiumAddon>("premium_addons") });
-export const useFixedPlans = () => useQuery({ queryKey: ["fixed_plans"], queryFn: () => fetchOrdered<FixedPlan>("fixed_plans") });
+  useQuery({
+    queryKey: ["plan_builder_settings"],
+    queryFn: () => fetchSingle<PlanBuilderSettings>("plan_builder_settings"),
+  });
+export const useFreeServices = () =>
+  useQuery({
+    queryKey: ["free_services"],
+    queryFn: () => fetchOrdered<FreeService>("free_services"),
+  });
+export const usePremiumAddons = () =>
+  useQuery({
+    queryKey: ["premium_addons"],
+    queryFn: () => fetchOrdered<PremiumAddon>("premium_addons"),
+  });
+export const useFixedPlans = () =>
+  useQuery({ queryKey: ["fixed_plans"], queryFn: () => fetchOrdered<FixedPlan>("fixed_plans") });
 export const useFixedPlanFeatures = () =>
   useQuery({
     queryKey: ["fixed_plan_features"],
     queryFn: async () => {
       const { data, error } = await (supabase as any)
-        .from("fixed_plan_features").select("*").order("display_order", { ascending: true });
+        .from("fixed_plan_features")
+        .select("*")
+        .order("display_order", { ascending: true });
       if (error) throw error;
       return (data ?? []) as FixedPlanFeature[];
     },
   });
-export const usePortfolioVideos = () => useQuery({ queryKey: ["portfolio_videos"], queryFn: () => fetchOrdered<PortfolioVideo>("portfolio_videos") });
-export const useWhyUs = () => useQuery({ queryKey: ["why_us_features"], queryFn: () => fetchOrdered<WhyUsFeature>("why_us_features") });
-export const useSiteSettings = () => useQuery({ queryKey: ["site_settings"], queryFn: () => fetchSingle<SiteSettings>("site_settings") });
+export const usePortfolioVideos = () =>
+  useQuery({
+    queryKey: ["portfolio_videos"],
+    queryFn: () => fetchOrdered<PortfolioVideo>("portfolio_videos"),
+  });
+export const useWhyUs = () =>
+  useQuery({
+    queryKey: ["why_us_features"],
+    queryFn: () => fetchOrdered<WhyUsFeature>("why_us_features"),
+  });
+export const useSiteSettings = () =>
+  useQuery({
+    queryKey: ["site_settings"],
+    queryFn: () => fetchSingle<SiteSettings>("site_settings"),
+  });
+export const useSocialLinks = () =>
+  useQuery({ queryKey: ["social_links"], queryFn: () => fetchOrdered<SocialLink>("social_links") });
 
 export function useUpsertRow(table: string) {
   const qc = useQueryClient();

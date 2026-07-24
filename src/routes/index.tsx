@@ -8,7 +8,6 @@ import { WhyUs } from "@/components/site/WhyUs";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { Footer } from "@/components/site/Footer";
 import { MobileStickyBar } from "@/components/site/MobileStickyBar";
-import { WhatsAppFAB } from "@/components/site/WhatsAppFAB";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -26,7 +25,6 @@ function Home() {
       <FinalCTA />
       <Footer />
       <MobileStickyBar />
-      <WhatsAppFAB />
     </main>
   );
 }
