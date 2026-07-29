@@ -3,6 +3,9 @@ import { site } from "@/lib/site-config";
 import { useSiteSettings, useSocialLinks, type SocialLink } from "@/hooks/use-content";
 import { useTheme } from "./ThemeToggle";
 
+const CREDIT_WHATSAPP_FALLBACK = "+91 9277072409";
+const CREDIT_TEXT_FALLBACK = "Made by Editor Nishant";
+
 const fallbackSocialLinks: SocialLink[] = [
   {
     id: "instagram",
@@ -50,6 +53,11 @@ export function Footer() {
     settings?.copyright_text ??
     `© ${new Date().getFullYear()} ${site.brandName}. All rights reserved.`;
   const logoSrc = theme === "light" ? site.logoDark : site.logoStandard;
+  const creditText = settings?.credit_text || CREDIT_TEXT_FALLBACK;
+  const creditWhatsApp = settings?.credit_whatsapp || CREDIT_WHATSAPP_FALLBACK;
+  const creditHref = `https://wa.me/${creditWhatsApp.replace(/\D/g, "")}?text=${encodeURIComponent(
+    `Hi ${creditText}, I saw your work on Growpio.`,
+  )}`;
   const activeSocialLinks = (socialLinks.length ? socialLinks : fallbackSocialLinks).filter(
     (link) => link.is_enabled && link.url,
   );
@@ -125,7 +133,14 @@ export function Footer() {
       </div>
       <div className="mx-auto max-w-7xl px-5 md:px-8 mt-10 pt-6 border-t border-border text-xs text-muted-foreground flex flex-wrap items-center justify-between gap-2">
         <span>{copyright}</span>
-        <span>Made with intent.</span>
+        <a
+          href={creditHref}
+          target="_blank"
+          rel="noopener"
+          className="hover:text-primary transition"
+        >
+          {creditText}
+        </a>
       </div>
     </footer>
   );

@@ -72,6 +72,8 @@ export type SiteSettings = {
   email: string;
   footer_tagline: string;
   copyright_text: string;
+  credit_text?: string | null;
+  credit_whatsapp?: string | null;
 };
 export type SocialLink = {
   id: string;

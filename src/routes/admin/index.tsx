@@ -401,6 +401,18 @@ function SiteSettingsAdmin() {
       type: "text",
       placeholder: "© 2026 Growpio. All rights reserved.",
     },
+    {
+      key: "credit_text",
+      label: "Footer Credit Text",
+      type: "text",
+      placeholder: "Made by Editor Nishant",
+    },
+    {
+      key: "credit_whatsapp",
+      label: "Footer Credit WhatsApp Number",
+      type: "text",
+      placeholder: "+91 9277072409",
+    },
   ];
   return (
     <div className="space-y-4">
@@ -411,6 +423,7 @@ function SiteSettingsAdmin() {
           "Phone and email update the footer contact links",
           "Footer About Text changes the line under the logo",
           "Social media links are managed in the Social Links tab",
+          "Footer credit text and WhatsApp number update the professional bottom credit link",
         ]}
       />
       <CrudSection
