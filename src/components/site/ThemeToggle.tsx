@@ -16,14 +16,36 @@ export function useTheme() {
     setTheme(initial);
   }, []);
 
-  const toggle = () => {
+  const toggle = (e?: React.MouseEvent) => {
     const next = theme === "dark" ? "light" : "dark";
-    applyTheme(next);
-    localStorage.setItem(STORAGE_KEY, next);
-    setTheme(next);
+    const commit = () => {
+      applyTheme(next);
+      localStorage.setItem(STORAGE_KEY, next);
+      setTheme(next);
+    };
+
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!doc.startViewTransition || reduced) {
+      commit();
+      return;
+    }
+
+    // Radial theme reveal from the toggle button
+    const x = e?.clientX ?? window.innerWidth - 60;
+    const y = e?.clientY ?? 60;
+    document.documentElement.style.setProperty("--vt-x", `${x}px`);
+    document.documentElement.style.setProperty("--vt-y", `${y}px`);
+    document.documentElement.classList.add("vt-theme");
+    const t = doc.startViewTransition(commit);
+    t.finished.finally(() => document.documentElement.classList.remove("vt-theme"));
   };
 
   return { theme, toggle };
+
 }
 
 function applyTheme(t: "light" | "dark") {

@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
+import { MotionLayer } from "@/components/site/MotionLayer";
 
 const SITE_URL = "https://growpio.com";
 const SITE_TITLE = "Growpio | Real Estate Video Marketing Agency for Builders";
@@ -228,8 +229,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <SmoothScroll />
       <ScrollProgress />
+      <MotionLayer />
       <Outlet />
-      <Toaster position="top-right" theme="dark" richColors />
+      <Toaster position="top-center" theme="dark" richColors toastOptions={{ className: "island glass" }} />
     </QueryClientProvider>
   );
 }
