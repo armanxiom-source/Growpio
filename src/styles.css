@@ -185,3 +185,229 @@ body {
   .animate-breathe { animation: none; }
   * { scroll-behavior: auto !important; }
 }
+
+/* ============================================================
+   Apple-style motion system
+   ============================================================ */
+
+/* Spring / easing tokens */
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inertia: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Radial theme reveal (View Transitions) --- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+html.vt-theme::view-transition-new(root) {
+  animation: theme-reveal 0.65s var(--ease-out-soft) forwards;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+/* --- Frosted glass --- */
+@utility glass {
+  background: color-mix(in oklab, var(--surface) 55%, transparent);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid color-mix(in oklab, var(--primary) 22%, transparent);
+}
+
+/* --- Specular highlight / dynamic reflection (needs --mx/--my) --- */
+.specular {
+  position: relative;
+  isolation: isolate;
+}
+.specular::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out-soft);
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--primary) 22%, transparent),
+    transparent 60%
+  );
+  z-index: 1;
+}
+.specular:hover::after {
+  opacity: 1;
+}
+
+/* --- Ambient glow + border glow + hover lift/float --- */
+@utility ambient-glow {
+  box-shadow: 0 24px 60px -28px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+.hover-lift {
+  transition: transform 0.45s var(--ease-spring), box-shadow 0.45s var(--ease-out-soft),
+    border-color 0.35s ease;
+  will-change: transform;
+}
+.hover-lift:hover {
+  transform: translateY(-6px) scale(1.012);
+  box-shadow: 0 30px 70px -30px color-mix(in oklab, var(--primary) 65%, transparent);
+  border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+}
+.hover-float:hover {
+  animation: float-soft 3.2s ease-in-out infinite;
+}
+@keyframes float-soft {
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(-10px); }
+}
+.floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* --- Press compression + spring back + ripple --- */
+.press {
+  transition: transform 0.28s var(--ease-spring);
+}
+.press:active {
+  transform: scale(0.95);
+}
+.ripple-ink {
+  position: absolute;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%) scale(0);
+  background: color-mix(in oklab, var(--primary-foreground) 45%, transparent);
+  pointer-events: none;
+  animation: ripple 0.6s var(--ease-out-soft) forwards;
+}
+@keyframes ripple {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* --- Aurora / mesh gradient drift + orbs + grain --- */
+.aurora {
+  position: absolute;
+  inset: -20%;
+  filter: blur(90px);
+  opacity: 0.55;
+  background:
+    radial-gradient(38% 42% at 22% 28%, color-mix(in oklab, var(--primary) 55%, transparent), transparent 70%),
+    radial-gradient(34% 38% at 78% 22%, oklch(0.55 0.28 320 / 0.5), transparent 70%),
+    radial-gradient(40% 44% at 62% 78%, oklch(0.45 0.22 285 / 0.45), transparent 70%);
+  animation: gradient-drift 22s ease-in-out infinite alternate;
+}
+@keyframes gradient-drift {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(-3%, 2%, 0) scale(1.08); }
+  100% { transform: translate3d(3%, -2%, 0) scale(1.04); }
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(40px);
+  background: radial-gradient(circle at 35% 35%, color-mix(in oklab, var(--primary) 70%, transparent), transparent 70%);
+  opacity: 0.35;
+  animation: floaty 12s ease-in-out infinite;
+}
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 1.2s steps(3) infinite;
+}
+@keyframes grain-shift {
+  0% { transform: translate(0,0); }
+  33% { transform: translate(-2%, 1%); }
+  66% { transform: translate(1%, -2%); }
+  100% { transform: translate(0,0); }
+}
+
+/* --- Cursor spotlight --- */
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 55;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(
+    420px circle at var(--cx, -100px) var(--cy, -100px),
+    color-mix(in oklab, var(--primary) 10%, transparent),
+    transparent 65%
+  );
+}
+
+/* --- Breathing / bloom --- */
+.breathe-soft {
+  animation: breathe-soft 4.5s ease-in-out infinite;
+}
+@keyframes breathe-soft {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.035); }
+}
+
+/* --- Blur reveal / stagger --- */
+.blur-reveal {
+  animation: blur-reveal 0.9s var(--ease-out-soft) both;
+}
+@keyframes blur-reveal {
+  from { opacity: 0; filter: blur(14px); transform: translateY(14px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+/* --- Mouse tilt (3D depth) --- */
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease-spring);
+}
+
+/* --- Sticky nav indicator glide --- */
+.nav-indicator {
+  position: absolute;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--primary);
+  box-shadow: 0 0 14px var(--primary);
+  transition: transform 0.55s var(--ease-spring), width 0.55s var(--ease-spring), opacity 0.3s ease;
+}
+
+/* --- Dynamic island toast --- */
+.island {
+  animation: island-in 0.6s var(--ease-spring) both;
+}
+@keyframes island-in {
+  0% { transform: translateY(-16px) scale(0.7); opacity: 0; border-radius: 9999px; }
+  60% { transform: translateY(2px) scale(1.03); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .orb, .grain, .floaty, .breathe-soft, .blur-reveal, .hover-float:hover, .island {
+    animation: none !important;
+  }
+  .cursor-spotlight { display: none; }
+  html.vt-theme::view-transition-new(root) { animation: none; }
+}
