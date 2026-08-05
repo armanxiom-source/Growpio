@@ -19,17 +19,21 @@ export function MagneticButton({ href, onClick, children, variant = "primary", c
     const r = el.getBoundingClientRect();
     const x = e.clientX - r.left - r.width / 2;
     const y = e.clientY - r.top - r.height / 2;
-    el.style.transform = `translate(${x * 0.18}px, ${y * 0.25}px)`;
+    el.style.transition = "transform 0.12s linear";
+    el.style.transform = `translate(${x * 0.18}px, ${y * 0.25}px) scale(1.02)`;
   };
   const onLeave = () => {
-    if (ref.current) ref.current.style.transform = "translate(0,0)";
+    const el = ref.current;
+    if (!el) return;
+    el.style.transition = "transform 0.6s var(--ease-spring)";
+    el.style.transform = "translate(0,0) scale(1)";
   };
 
   const cls = cn(
-    "inline-flex h-12 md:h-14 items-center justify-center rounded-full px-7 md:px-8 text-sm md:text-base font-semibold transition-[transform,background,box-shadow] duration-200 active:scale-[0.97] will-change-transform",
+    "relative overflow-hidden specular press inline-flex h-12 md:h-14 items-center justify-center rounded-full px-7 md:px-8 text-sm md:text-base font-semibold transition-[background,box-shadow,filter] duration-300 will-change-transform",
     variant === "primary"
-      ? "bg-primary text-primary-foreground shadow-[0_10px_40px_-10px_var(--primary)] hover:brightness-110"
-      : "border border-primary/40 text-primary hover:bg-primary/10",
+      ? "bg-primary text-primary-foreground ambient-glow hover:brightness-110"
+      : "glass border border-primary/40 text-primary hover:bg-primary/10",
     className,
   );
 

@@ -58,11 +58,17 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   const { theme, toggle } = useTheme();
   return (
     <button
-      onClick={toggle}
+      onClick={(e) => toggle(e)}
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      className={`h-10 w-10 grid place-items-center rounded-full border border-border hover:border-primary hover:text-primary transition ${className}`}
+      className={`relative h-10 w-10 grid place-items-center rounded-full border border-border glass press specular overflow-hidden hover:border-primary hover:text-primary transition-[color,border-color,transform] duration-300 ${className}`}
     >
-      {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+      <span
+        key={theme}
+        className="grid place-items-center"
+        style={{ animation: "blur-reveal 0.5s var(--ease-spring) both" }}
+      >
+        {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+      </span>
     </button>
   );
 }

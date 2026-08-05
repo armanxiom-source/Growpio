@@ -66,7 +66,7 @@ export function Portfolio() {
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.35, delay: i * 0.04 }}
                   onClick={() => setPlaying(p)}
-                  className="group relative aspect-[9/16] card-surface rounded-2xl overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform text-left"
+                  className="group relative aspect-[9/16] card-surface specular hover-lift rounded-2xl overflow-hidden cursor-pointer text-left"
                 >
                   {p.thumbnail_url ? (
                     <img src={p.thumbnail_url} alt={p.title} loading="lazy"

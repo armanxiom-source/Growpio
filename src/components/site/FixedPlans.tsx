@@ -30,7 +30,7 @@ export function FixedPlans() {
               <Reveal key={p.id} delay={i * 80}>
                 <div
                   className={cn(
-                    "relative card-surface rounded-2xl p-6 md:p-8 h-full flex flex-col transition-all duration-300 hover:-translate-y-1",
+                    "relative card-surface specular hover-lift rounded-2xl p-6 md:p-8 h-full flex flex-col",
                     popular && "border-primary/60 glow-ring md:scale-[1.03]",
                   )}
                 >
