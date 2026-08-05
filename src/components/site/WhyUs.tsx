@@ -20,7 +20,7 @@ export function WhyUs() {
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {rows.map((w, i) => (
             <Reveal key={w.id} delay={i * 60}>
-              <div className="card-surface rounded-2xl p-6 md:p-7 h-full transition-all hover:-translate-y-1 hover:border-primary/40 group">
+              <div className="card-surface specular hover-lift rounded-2xl p-6 md:p-7 h-full group">
                 <div className="text-3xl group-hover:scale-110 transition-transform inline-block">
                   {w.icon}
                 </div>

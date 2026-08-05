@@ -37,18 +37,21 @@ export function Navbar() {
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          scrolled ? "backdrop-blur-lg bg-background/80 border-b border-border" : "bg-transparent",
+          "[transition-timing-function:var(--ease-spring)]",
+          scrolled
+            ? "glass border-b border-border shadow-[0_10px_40px_-30px_var(--primary)]"
+            : "bg-transparent border-b border-transparent",
           hidden && !open ? "-translate-y-full" : "translate-y-0",
         )}
       >
-        <div className="mx-auto max-w-7xl px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+        <div className={cn("mx-auto max-w-7xl px-5 md:px-8 flex items-center justify-between gap-4 transition-all duration-500 [transition-timing-function:var(--ease-spring)]", scrolled ? "h-14 md:h-16" : "h-16 md:h-20")}>
           <BrandLink />
           <nav className="hidden md:flex items-center gap-8">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="group relative flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-[color,transform] duration-300 hover:-translate-y-0.5"
               >
                 <span className="font-mono text-[10px] text-primary/70">{l.n}</span>
                 <span className="relative">
@@ -62,13 +65,13 @@ export function Navbar() {
             <ThemeToggle />
             <a
               href="#builder"
-              className="hidden md:inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_30px_-8px_var(--primary)] hover:brightness-110 transition"
+              className="relative overflow-hidden specular press hidden md:inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground ambient-glow hover:brightness-110 transition-[filter,box-shadow] duration-300"
             >
               Build Your Plan →
             </a>
             <button
               onClick={() => setOpen((v) => !v)}
-              className="md:hidden h-10 w-10 grid place-items-center rounded-full border border-border"
+              className="relative overflow-hidden md:hidden h-10 w-10 grid place-items-center rounded-full border border-border glass press"
               aria-label="Toggle menu"
             >
               {open ? <X size={18} /> : <Menu size={18} />}
@@ -85,7 +88,7 @@ export function Navbar() {
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",
         )}
       >
-        <div className="absolute inset-0 bg-background/95 backdrop-blur-xl" />
+        <div className="absolute inset-0 bg-background/90 backdrop-blur-2xl" />
         <nav className="relative pt-24 px-8 flex flex-col gap-4">
           {links.map((l, i) => (
             <a
@@ -105,7 +108,7 @@ export function Navbar() {
           <a
             href="#builder"
             onClick={() => setOpen(false)}
-            className="mt-4 inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground"
+            className="relative overflow-hidden press mt-4 inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground ambient-glow"
           >
             Build Your Plan →
           </a>
@@ -120,7 +123,12 @@ function BrandLink() {
   const src = theme === "light" ? site.logoDark ?? site.logo : site.logoStandard ?? site.logo;
   return (
     <a href="#top" className="flex items-center gap-2 font-display font-extrabold text-lg md:text-xl tracking-tight">
-      <img src={src} alt={`${site.brandName} logo`} className="h-8 md:h-10 w-auto" />
+      <img
+        key={src}
+        src={src}
+        alt={`${site.brandName} logo`}
+        className="h-8 md:h-10 w-auto blur-reveal transition-transform duration-500 [transition-timing-function:var(--ease-spring)] hover:scale-105"
+      />
       <span className="sr-only">{site.brandName}</span>
     </a>
   );

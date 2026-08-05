@@ -34,7 +34,7 @@ export function Reveal({
       ref={ref as never}
       style={{ transitionDelay: `${delay}ms` }}
       className={cn(
-        "transition-all duration-700 ease-out will-change-transform",
+        "transition-all duration-700 will-change-transform [transition-timing-function:var(--ease-spring)]",
         seen ? "opacity-100 translate-y-0 blur-0" : "opacity-0 translate-y-6 blur-[6px]",
         className,
       )}
